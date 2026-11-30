@@ -1,31 +1,33 @@
 ---
 name: first-principles-research
-description: Derive and test new computer science research mechanisms from observed failures. Use for first-principles innovation, research directions, and architecture, objective, or inference design in computer vision, world models, language models, and other CS fields.
+description: Derive and test new research or design mechanisms from computing principles and philosophy. Use for broad computer science ideation, problem reformulation, cross-domain analogy, and design of algorithms, representations, systems, objectives, or inference.
 ---
 
 # First-Principles Research
 
-Start from a failure that matters to the task. Derive a mechanism that could fix it. Make the mechanism simple enough to test against a credible alternative.
+Use a concrete observation to find a design decision whose alternatives matter. Derive a small mechanism with a prediction that a competing explanation would miss. An established operator may enable a different formulation, and changing the formulation can matter more than adding model capacity.
 
-## Establish the failure
+## 1. Specify the task and locate the leverage
 
-- Inspect the available baseline, data protocol, results, or examples. Write one specific failure statement with an observable quantity. If evidence is missing, make the failure a hypothesis or use a small counterexample.
-- Specify inputs, allowed information, output, objective, and the relevant compute or data budget. Separate task requirements from defaults inherited from the current method.
-- Identify the first place the desired information is lost, ignored, or unavailable. Distinguish observation, representation, optimization, inference, and evaluation failures. Use a diagnostic such as candidate oracle performance or matched-resolution evaluation to narrow the possibilities.
+- Inspect the baseline, traces, examples, specification, measurements, or literature available. Identify a recurring failure, a resource tension, an invariant, or an unexpected success. Distinguish observed facts from hypotheses.
+- State inputs, allowed observations, output, objective, and relevant costs. Label assumptions as task requirements, physical or mathematical limits, empirical regularities, or choices inherited from the baseline.
+- Locate where the problem appears. Check observation, representation, interface, inference, optimization, evaluation, or incentives. Use an oracle, a minimal counterexample, or a trace to separate plausible locations. An oracle is a diagnostic bound and should use unavailable information only in evaluation.
+- If the request is broad, pick a concrete task or an illustrative counterexample and give ideas at the requested level of detail.
 
-## Derive a mechanism
+## 2. Generate mechanisms from different assumptions
 
-Choose two or three principles that might explain the failure. Useful moves include changing the prediction target to a residual, redrawing module boundaries around stable interfaces, changing the resolution or time scale of a representation, and delaying a decision until there is enough evidence. Use the [principles guide](references/principles.md) for concrete mappings from computing and philosophy.
+Choose a few lenses relevant to the bottleneck.
 
-For each plausible design:
+- Use [computing principles](references/principles.md) to change a data representation, algorithm, system boundary, guarantee, or allocation of resources.
+- Use [philosophical lenses](references/philosophy.md) when identity, evidence, cause, explanation, time, meaning, or stakeholder values affect the task definition.
+- Use [derivation methods](references/methods.md) if suggestions converge too early. Try an assumption reversal, a minimal counterexample, a structural analogy, or a change of objective or unit of analysis.
+- Read [worked examples](references/cases.md) for the closest domain. Use [source notes](references/sources.md) to ground a principle or follow up on its origin.
 
-1. State the assumption or interface that changes. Explain what information the new mechanism can use, retain, or expose.
-2. Describe the smallest version in an equation, pseudocode, or an input-to-output description. State which existing steps it replaces or changes. List any assumption required for it to work.
-3. Predict one condition where it should help and one where the benefit should disappear. Give a rival explanation with a different prediction.
-4. Compare it to the closest known mechanisms, including relevant work under different terminology. When literature can be checked, use primary sources. Treat novelty as unresolved when the search is incomplete.
+Explore different changes, such as redesigning the state, changing what is predicted, or moving when a decision is made. Keep a simple candidate. Express each promising design as a state transition, an interface contract, an equation, or a short algorithm. Name what it replaces, what information it needs, and what it costs. For analogies, map relations and state a limit of the mapping.
 
-## Design a discriminating test
+## 3. Ask what would distinguish the design
 
-Use the cheapest test that can change the direction of the project. Start with the strongest simple control. Match data access, representation resolution, training or inference budget, and evaluation conditions where they could account for the result. State which metric or diagnostic separates the predictions, the subgroup where the effect should be visible, and what result would make the design worth dropping. Use full training after the result justifies it.
-
-For an applied request, return the failure, changed assumption, minimal mechanism, closest prior work found, and next experiment. Prioritize a direction when the user needs a decision. For a quick brainstorm, a few distinct hypotheses with concrete tests can be enough. See [worked examples](references/cases.md) for vision, world models, and language models.
+- Give one predicted success case and one failure boundary. Name the strongest competing explanation and how its prediction differs.
+- Start with a small, decision-changing test. Use a proof or counterexample for universal claims, replay or structured workloads for systems, and matched experiments for empirical claims. Match the data, compute, information access, and evaluation conditions that could explain the gain.
+- Before claiming novelty, compare the actual mechanism against nearby work under multiple terms. Prefer original papers, specifications, or official artifacts. State what the search establishes and distinguish a proven result, an observation, and a proposal.
+- Conclude with the next experiment or design decision. For a broad brainstorm, a short ranked set with one discriminating check per promising idea is enough. For a full proposal, report the evidence, changed assumption, mechanism, nearest known work, test, and result that would change the recommendation.
